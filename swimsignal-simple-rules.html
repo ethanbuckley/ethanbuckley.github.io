@@ -44,7 +44,7 @@
       <div class="hero-copy">
         <p class="eyebrow"><a class="crumb" href="index.html#writing">Writing</a> · 23 December 2026</p>
         <h1 id="top-h">Does my sewage forecast beat a simple rule?</h1>
-        <p class="lede">One to four days ahead it does, narrowly in one case. On the same day, you may do just as well by checking whether the overflow is already spilling.</p>
+        <p class="lede">One to four days ahead it does, though one of the two results is only just clear of chance. On the same day, you may do just as well by checking whether the overflow is spilling or spilled in the last two days.</p>
       </div>
     </div>
   </section>
@@ -66,7 +66,7 @@
         <p>I had already scored similar rules once, on forecasts up to 23 October, and spilling-now came out slightly ahead of my forecast on the same day, by too little to be sure of. On 10 November I wrote down the exact rules and the scoring before writing the code for this version.</p>
 
         <h2>The result</h2>
-        <p>The error here is the Brier score, the average squared gap between the chance given and what happened. The comparison uses 199,358 live forecasts, from 2 October to 22 December 2026, where both rules could be applied.</p>
+        <p>The error here is the Brier score, the average squared gap between the chance given and what happened. The comparison uses 199,358 live forecasts, from 2 October to 22 December 2026, where both rules could be applied. Many of them share an overflow or a storm, so they aren’t independent. The intervals come from resampling overflows and weeks together, 2,000 times.</p>
         <figure>
           <svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="How much lower SwimSignal’s error was than each simple rule, with 95 per cent intervals. Same day against spilling now: 6 per cent, from minus 2 to 15. Same day against heavy rain: 26 per cent, from 12 to 35. One to four days ahead against spilling now: 17 per cent, from 2 to 25. One to four days ahead against heavy rain: 19 per cent, from 6 to 24.">
 <line x1="75" y1="8" x2="75" y2="262" style="stroke:var(--fig-axis)" stroke-width="2"/>
@@ -108,12 +108,12 @@
         <p>It also isn’t spread evenly. The spill model learned from one company, United Utilities. That’s the only company where the forecast beats spilling-now on its own figures. At the other eight the interval still crosses zero, both on the same day and in advance.</p>
 
         <h2>Lower error is not the same as a good warning</h2>
-        <p>SwimSignal gives a high-risk warning when the chance of a spill is 40% or more. Over the full live record, 310,932 forecasts since 29 September, it warned of 34% of spills. When it did warn, a spill followed 51% of the time.</p>
-        <p>There’s a figure I could quote instead: the warning was right 93.7% of the time. But saying “no spill” every day would have been right 93.6% of the time, because spills are rare.</p>
+        <p>SwimSignal gives a high-risk warning when the chance of a spill is 40% or more. Over the full live record, 310,932 forecasts since 29 September, it warned of 34% of spills. That counts each forecast separately: it was 45% on the same day and 20% four days ahead. When it did warn, a spill followed 51% of the time.</p>
+        <p>There’s a figure I could quote instead: read as a yes or no, the forecast was right 93.7% of the time. But saying “no spill” every day would have been right 93.6% of the time, because spills are rare.</p>
         <p>None of this is about the water itself. The scores describe overflows. I have only 39 new lab samples to check the bacteria estimate against, which is too few to judge.</p>
 
         <h2>What would settle it</h2>
-        <p>These figures describe a record I’ve been watching as it built up, so they aren’t a clean test. The 2027 season will be. Its rules are already fixed and published, and both simple rules are in it as secondary comparisons.</p>
+        <p>These figures describe a record I’ve been watching as it built up, so they aren’t a clean test. The 2027 season will be. Its rules are published, and any change before it starts on 1 May has to be dated and public. Both simple rules are in it as secondary comparisons, not the main test.</p>
         <p class="note">Two gaps to know about. Of the days since 29 September, 28 couldn’t be scored, because the site’s own runs were too few or too far apart to see what the overflows did. And some spills may have been missed and counted as dry days: under a stricter rule for gaps, the spill rate rises from 6.4% to 8.0%.</p>
 
         <p class="page-next">Current figures: <a href="https://swimsignal.co.uk/verification.html" target="_blank" rel="noopener">SwimSignal’s accuracy page</a>. They update as new days are scored, so they will drift from the ones here. The rules as I wrote them down: <a href="https://github.com/ethanbuckley/swimsignal/blob/main/docs/SIMPLE-REFERENCES-LIVE-2026-11.md" target="_blank" rel="noopener">the November record</a>. Code written with AI assistants under my direction.</p>
