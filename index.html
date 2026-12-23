@@ -23,7 +23,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="assets/site.css?v=20260918-2">
-<link rel="stylesheet" href="assets/portfolio.css?v=20261017">
+<link rel="stylesheet" href="assets/portfolio.css?v=20261223">
 <script src="assets/theme.js?v=20260915"></script>
 <script type="application/ld+json">
 {
@@ -55,74 +55,84 @@
 
 <main id="main" tabindex="-1">
 
-  <!-- ================= hero ================= -->
-  <section class="hero page-hero solo" id="top" aria-labelledby="top-h">
+  <!-- ================= opening ================= -->
+  <section class="hero home-hero" id="top" aria-labelledby="top-h">
     <div class="wrap">
       <div class="hero-copy">
-        <p class="eyebrow">Research and projects portfolio</p>
-        <h1 id="top-h">I build models and software for language research and pollution forecasting.</h1>
-        <p class="lede">I’m a third-year student at UCL. Last summer I worked at Down Syndrome Education International (DSE), building models for language-development studies and software for teaching materials. My independent projects include SwimSignal, a free website for river and lake swimmers.</p>
+        <h1 id="top-h">I build forecasting models and check whether they beat a simple rule.</h1>
+        <p class="lede">I run SwimSignal, a free sewage forecast for river and lake swimmers that publishes its own scores. Last summer I worked at Down Syndrome Education International (DSE), building models for language-development studies and software for teaching materials.</p>
         <p class="hero-cta">
-          <a class="btn primary" href="#work">Three projects</a>
-          <a class="btn secondary" href="cv.html">CV</a>
+          <a class="btn primary" href="cv.html">CV</a>
+          <a class="btn secondary" href="mailto:ethan@ethanbuckley.me.uk">Email me</a>
         </p>
-        <ul class="hero-meta">
-          <li>MSci Natural Sciences (Physics major, Physical Chemistry minor), UCL · graduating 2028</li>
-          <li>London · <a href="#contact">open to summer 2027 internships</a></li>
-        </ul>
       </div>
+      <dl class="facts">
+        <div><dt>Studying</dt><dd>MSci Natural Sciences at UCL, third year. Physics major, Physical Chemistry minor. Graduating 2028.</dd></div>
+        <div><dt>Looking for</dt><dd>A <a href="#contact">summer 2027 internship</a> in data science, machine learning, software engineering, quantitative research or scientific computing.</dd></div>
+        <div><dt>Based in</dt><dd>London</dd></div>
+      </dl>
     </div>
   </section>
 
-  <!-- ================= three projects ================= -->
-  <section class="band" id="work" aria-labelledby="work-h">
+  <!-- ================= SwimSignal ================= -->
+  <section class="band" id="work" aria-labelledby="swim-h">
+    <div class="wrap feature">
+      <div class="feature-copy">
+        <p class="eyebrow">Independent project, live since September 2026</p>
+        <h2 id="swim-h">SwimSignal</h2>
+        <p>Existing maps show sewage spills that are happening or have already happened. I wanted a forecast a swimmer could check a few days before a river or lake swim.</p>
+        <p>One model predicts which storm overflows will spill. A river model carries those spills downstream to 124 swim spots in England. I score the forecasts in public, on every day with enough data to see what the overflows did. I designed it and run it, and the code was written with AI assistants under my direction.</p>
+        <dl class="scores">
+          <div><dt>310,932</dt><dd>live forecasts scored, 29 September to 22 December 2026</dd></div>
+          <div><dt>34%</dt><dd>of forecasts for a day with a spill gave a high-risk warning</dd></div>
+          <div><dt>51%</dt><dd>of those warnings were followed by a spill, against 6.4% of all forecasts</dd></div>
+        </dl>
+        <p class="doc-links">
+          <a class="doclink live" href="https://swimsignal.co.uk/" target="_blank" rel="noopener">Open SwimSignal</a>
+          <a class="doclink" href="swimsignal.html">How it works</a>
+          <a class="doclink" href="https://github.com/ethanbuckley/swimsignal" target="_blank" rel="noopener">Code</a>
+        </p>
+      </div>
+      <figure class="feature-fig">
+        <a href="https://swimsignal.co.uk/" target="_blank" rel="noopener"><picture><source srcset="assets/swimsignal-forecast.webp" type="image/webp"><img src="assets/swimsignal-forecast.jpg" width="1172" height="1196" alt="SwimSignal’s forecast for Bassenthwaite Lake: moderate sewage risk from Wednesday to Friday, then high risk on Saturday and Sunday, when about 40 mm of rain is forecast."></picture></a>
+        <figcaption>The forecast for Bassenthwaite Lake, issued on 23 December 2026.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= DSE ================= -->
+  <section class="band" id="dse" aria-labelledby="dse-h">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow">Projects</p>
-        <h2 id="work-h">Three projects</h2>
+        <p class="eyebrow">Internship, June to September 2026</p>
+        <h2 id="dse-h">Down Syndrome Education International</h2>
       </div>
-
-      <div class="entrances">
-        <article class="entrance">
-          <p class="proj-kicker">Independent project · live</p>
-          <h3>SwimSignal</h3>
-          <dl class="qa">
-            <div><dt>Problem</dt><dd>Existing maps show sewage spills that are happening or have already happened. I wanted a forecast a swimmer could check a few days before a river or lake swim in England.</dd></div>
-            <div><dt>What I did</dt><dd>I designed and run it: a model that predicts storm-overflow spills, a river model that carries them downstream, and a site that scores its own forecasts in public. The code was written with AI assistants under my direction.</dd></div>
-            <div><dt>Result</dt><dd>On held-out 2025 United Utilities data, the spill model’s Brier score was 0.0445, against 0.0669 for each overflow’s historical spill rate. Lower is better.</dd></div>
-          </dl>
-          <p class="doc-links">
-            <a class="doclink live" href="https://swimsignal.co.uk/" target="_blank" rel="noopener">Live service <span class="k">app</span></a>
-            <a class="doclink" href="swimsignal.html">How it works <span class="k">page</span></a>
-          </p>
-        </article>
-
-        <article class="entrance">
-          <p class="proj-kicker">DSE internship · research</p>
+      <div class="feature flip">
+        <figure class="feature-fig">
+          <a href="research.html#vocabulary"><picture><source srcset="assets/vocab-production-ratio-1600.webp?v=20260905" type="image/webp"><img src="assets/vocab-production-ratio-1600.png?v=20260905" width="1600" height="1000" alt="Chart: the share of understood words a child with Down syndrome also says, rising with age to about 64 per cent by six years, with 50 and 89 per cent credible bands."></picture></a>
+          <figcaption>How much of what they understand children also say, by age. From a development fit of 4 September 2026, so provisional.</figcaption>
+        </figure>
+        <div class="feature-copy">
           <h3>Vocabulary growth in children with Down&nbsp;syndrome</h3>
-          <dl class="qa">
-            <div><dt>Problem</dt><dd>Parent-report vocabulary checklists came from 14 datasets in six countries, and the checklists differ in length. The study needed one model of how understanding and speaking develop.</dd></div>
-            <div><dt>What I did</dt><dd>Within my supervisor’s framework, I built the signing models, the comparison models for typically developing children and a within-child model.</dd></div>
-            <div><dt>Result</dt><dd>The models are now part of the study’s analysis. I rebuilt the data preparation as tested scripts feeding one DuckDB view, and drafted the report’s data chapter. The study’s findings are not final yet.</dd></div>
-          </dl>
+          <p>The study needed one model of how understanding and speaking develop, from checklists of different lengths: 14 datasets in six countries.</p>
+          <p>Within my supervisor’s framework, I built the signing models, the comparison models for typically developing children and a within-child model. I also rebuilt the data preparation as tested scripts and drafted the report’s data chapter.</p>
           <p class="doc-links">
-            <a class="doclink" href="research.html#vocabulary">The study <span class="k">page</span></a>
-            <a class="doclink live" href="vocabulary-growth-demo.html">Interactive model <span class="k">live</span></a>
+            <a class="doclink" href="research.html#vocabulary">The study</a>
+            <a class="doclink live" href="vocabulary-growth-demo.html">Interactive model</a>
           </p>
-        </article>
-
-        <article class="entrance">
-          <p class="proj-kicker">DSE internship · software</p>
+        </div>
+      </div>
+      <div class="pair pair-text">
+        <div>
           <h3>Software for teaching materials</h3>
-          <dl class="qa">
-            <div><dt>Problem</dt><dd>An early-vocabulary teaching programme needed thousands of images, audio recordings and video clips, each one checked and traceable to a catalogue record.</dd></div>
-            <div><dt>What I did</dt><dd>I built the image and audio pipelines, including a blind listening test to compare voices, set up the video workflow, and wrote the audit and catalogue software.</dd></div>
-            <div><dt>Result</dt><dd>More than 7,000 teaching images, audio for about 3,400 curriculum items in four accents, and more than 23,000 draft audio files reconciled with the catalogue.</dd></div>
-          </dl>
-          <p class="doc-links">
-            <a class="doclink" href="dse-software.html">The four tools <span class="k">page</span></a>
-          </p>
-        </article>
+          <p>I built the image and audio pipelines for an early-vocabulary programme, and the software that audits and catalogues the results. They produced more than 7,000 teaching images, and audio for about 3,400 curriculum items in four accents.</p>
+          <p class="doc-links"><a class="doclink" href="dse-software.html">The four tools</a></p>
+        </div>
+        <div>
+          <h3>Re-analysis of a reading-and-language trial</h3>
+          <p>I re-analysed a randomised trial with 54 children with Down syndrome. The gains were in the skills the programme taught directly, with little sign that they carried over to wider language.</p>
+          <p class="doc-links"><a class="doclink" href="research.html#reading">The study</a></p>
+        </div>
       </div>
     </div>
   </section>
@@ -132,15 +142,51 @@
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Writing</p>
-        <h2 id="writing-h">Notes on results that changed my approach</h2>
+        <h2 id="writing-h">Two tests of my own models</h2>
       </div>
-      <ul class="more-list">
-        <li>
+      <div class="pair">
+        <article class="test">
+          <h3><a href="swimsignal-simple-rules.html">Does my sewage forecast beat a simple rule?</a></h3>
+          <p>In advance, yes, though one of the two results is only just clear of chance. On the same day, checking whether an overflow is spilling, or spilled in the last two days, may be just as good.</p>
+          <figure>
+            <svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="How much lower SwimSignal’s error was than each simple rule, with 95 per cent intervals. Same day against spilling now: 6 per cent, from minus 2 to 15. Same day against heavy rain: 26 per cent, from 12 to 35. One to four days ahead against spilling now: 17 per cent, from 2 to 25. One to four days ahead against heavy rain: 19 per cent, from 6 to 24.">
+<line x1="75" y1="8" x2="75" y2="262" style="stroke:var(--fig-axis)" stroke-width="2"/>
+<text x="75" y="284" text-anchor="middle" style="font-family:var(--sans);font-size:16px;fill:var(--ink-soft)">0%</text>
+<line x1="185" y1="8" x2="185" y2="262" style="stroke:var(--fig-grid-faint)" stroke-width="1"/>
+<text x="185" y="284" text-anchor="middle" style="font-family:var(--sans);font-size:16px;fill:var(--ink-soft)">10%</text>
+<line x1="295" y1="8" x2="295" y2="262" style="stroke:var(--fig-grid-faint)" stroke-width="1"/>
+<text x="295" y="284" text-anchor="middle" style="font-family:var(--sans);font-size:16px;fill:var(--ink-soft)">20%</text>
+<line x1="405" y1="8" x2="405" y2="262" style="stroke:var(--fig-grid-faint)" stroke-width="1"/>
+<text x="405" y="284" text-anchor="middle" style="font-family:var(--sans);font-size:16px;fill:var(--ink-soft)">30%</text>
+<text x="85" y="24" style="font-family:var(--sans);font-size:16px;fill:var(--ink)">Same day, against “spilling now”</text>
+<line x1="53" y1="44" x2="240" y2="44" style="stroke:var(--ink-soft)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="141" cy="44" r="6" style="fill:var(--ink-soft)"/>
+<text x="85" y="86" style="font-family:var(--sans);font-size:16px;fill:var(--ink)">Same day, against “heavy rain”</text>
+<line x1="207" y1="106" x2="460" y2="106" style="stroke:var(--accent)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="361" cy="106" r="6" style="fill:var(--accent)"/>
+<text x="85" y="148" style="font-family:var(--sans);font-size:16px;fill:var(--ink)">1 to 4 days ahead, against “spilling now”</text>
+<line x1="97" y1="168" x2="350" y2="168" style="stroke:var(--accent)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="262" cy="168" r="6" style="fill:var(--accent)"/>
+<text x="85" y="210" style="font-family:var(--sans);font-size:16px;fill:var(--ink)">1 to 4 days ahead, against “heavy rain”</text>
+<line x1="141" y1="230" x2="339" y2="230" style="stroke:var(--accent)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="284" cy="230" r="6" style="fill:var(--accent)"/>
+</svg>
+            <figcaption>How much lower SwimSignal’s error was than each rule’s, with 95% intervals. A bar that crosses zero settles nothing.</figcaption>
+          </figure>
+        </article>
+        <article class="test">
           <h3><a href="stock-screener-volatility.html">My stock-ranking model did no better than sorting by volatility</a></h3>
-          <p>The screener’s top picks rose 4% first 46.0% of the time, against a 28.8% base rate. Ranking by one volatility measure scored 46.1%. Why the label rewarded volatility, and what I changed.</p>
-          <p class="proj-note">17 October 2026 · about five minutes</p>
-        </li>
-      </ul>
+          <p>For two months my S&amp;P&nbsp;500 screener looked like it worked. Then I ranked the stocks by one volatility measure, with no model at all.</p>
+          <figure>
+            <svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Share of picks that rose 4 per cent before falling 4 per cent: all stocks 28.8 per cent, my model’s top 15 46.0 per cent, the top 15 by volatility alone 46.1 per cent.">
+<text x="20" y="40" style="font-family:var(--sans);font-size:16px;fill:var(--ink)">All stocks</text><rect x="20" y="52" width="218.9" height="24" rx="2" style="fill:var(--ink-soft)" opacity="0.45"/><text x="249" y="70" style="font-family:var(--mono);font-size:15px;fill:var(--ink)">28.8%</text>
+<text x="20" y="122" style="font-family:var(--sans);font-size:16px;fill:var(--ink)">My model’s top 15</text><rect x="20" y="134" width="349.6" height="24" rx="2" style="fill:var(--accent)" opacity="1"/><text x="380" y="152" style="font-family:var(--mono);font-size:15px;fill:var(--ink)">46.0%</text>
+<text x="20" y="204" style="font-family:var(--sans);font-size:16px;fill:var(--ink)">Top 15 by volatility alone</text><rect x="20" y="216" width="350.4" height="24" rx="2" style="fill:var(--accent)" opacity="0.55"/><text x="380" y="234" style="font-family:var(--mono);font-size:15px;fill:var(--ink)">46.1%</text>
+</svg>
+            <figcaption>Share of picks that rose 4% before falling 4% within five trading days, 2020 to 2026.</figcaption>
+          </figure>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -148,38 +194,36 @@
   <section class="band" id="other" aria-labelledby="other-h">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow">Other work</p>
-        <h2 id="other-h">Smaller projects</h2>
+        <h2 id="other-h">Other projects</h2>
       </div>
-      <ul class="more-list">
+      <ul class="rows">
         <li>
-          <h3>Re-analysis of a reading-and-language trial</h3>
-          <p>At DSE I re-analysed a randomised trial with 54 children with Down syndrome. The gains were in the decoding skills the programme taught directly.</p>
-          <p class="doc-links"><a class="doclink" href="research.html#reading">The study <span class="k">page</span></a></p>
+          <h3>Galileo</h3>
+          <p>Private research on forecasting river flow in Great Britain. I tested whether pre-training a network without labels improves its forecasts for 100 river catchments it had never seen. It didn’t: the same network without pre-training did as well.</p>
+          <p class="doc-links"></p>
         </li>
         <li>
           <h3>S&amp;P 500 stock screener</h3>
-          <p>An XGBoost and FinBERT screener with a Streamlit dashboard. In walk-forward tests it did no better than ranking stocks by volatility.</p>
+          <p>An XGBoost classifier that ranks stocks, tested walk-forward from 2020 to 2026, with news sentiment from FinBERT on the shortlist.</p>
           <p class="doc-links">
-            <a class="doclink" href="stock-screener-volatility.html">Write-up <span class="k">article</span></a>
-            <a class="doclink live" href="https://stockmarkets-p-cngwhp4eigfgpq5xphgwng.streamlit.app" target="_blank" rel="noopener">Live demo <span class="k">app</span></a>
-            <a class="doclink" href="https://github.com/ethanbuckley/stockmarketS-P" target="_blank" rel="noopener">GitHub <span class="k">repo</span></a>
+            <a class="doclink" href="https://github.com/ethanbuckley/stockmarketS-P" target="_blank" rel="noopener">Code</a>
+            <a class="doclink" href="https://stockmarkets-p-cngwhp4eigfgpq5xphgwng.streamlit.app" target="_blank" rel="noopener">Demo <span class="k">may need waking</span></a>
           </p>
         </li>
         <li>
-          <h3>SEIQR epidemic cellular automaton</h3>
+          <h3>Epidemic simulator</h3>
           <p>A grid model of an epidemic that began as a UCL group project. I rebuilt it, made it about 40 times faster and added a dashboard for lockdown and vaccination scenarios.</p>
           <p class="doc-links">
-            <a class="doclink live" href="https://epidemiccellularautomata-bhc8wjiiughpqeuljwgzew.streamlit.app" target="_blank" rel="noopener">Live demo <span class="k">app</span></a>
-            <a class="doclink" href="https://github.com/ethanbuckley/EpidemicCellularAutomata" target="_blank" rel="noopener">GitHub <span class="k">repo</span></a>
+            <a class="doclink" href="https://github.com/ethanbuckley/EpidemicCellularAutomata" target="_blank" rel="noopener">Code</a>
+            <a class="doclink" href="https://epidemiccellularautomata-bhc8wjiiughpqeuljwgzew.streamlit.app" target="_blank" rel="noopener">Demo <span class="k">may need waking</span></a>
           </p>
         </li>
         <li>
           <h3>The Computable World</h3>
-          <p>An investment thesis on AI, virtual twins (software models of physical systems) and robotics in five sectors. It records a personal approach and is not investment advice.</p>
+          <p>An investment thesis on AI, virtual twins (software models of physical systems) and robotics. It sets out what I held in September 2026, why, and what would show I’m wrong. It is not investment advice.</p>
           <p class="doc-links">
-            <a class="doclink" href="https://ethanbuckley.github.io/computable-world/" target="_blank" rel="noopener">Read thesis <span class="k">web</span></a>
-            <a class="doclink" href="https://ethanbuckley.github.io/computable-world/the-computable-world.pdf" target="_blank" rel="noopener">Download thesis <span class="k">PDF</span></a>
+            <a class="doclink" href="https://ethanbuckley.github.io/computable-world/" target="_blank" rel="noopener">Read it</a>
+            <a class="doclink" href="https://ethanbuckley.github.io/computable-world/the-computable-world.pdf" target="_blank" rel="noopener">PDF</a>
           </p>
         </li>
       </ul>
@@ -194,7 +238,7 @@
         <h2 id="about-h">Background</h2>
       </div>
       <div class="side-body about-cols">
-        <p>My DSE internship ran from June to September 2026. I worked with the charity’s team, and senior staff reviewed the work. SwimSignal, the stock screener and the thesis are independent projects; the epidemic simulator began as a UCL group project, which I later rebuilt and extended.</p>
+        <p>My DSE internship ran from June to September 2026. I worked with the charity’s team, and senior staff reviewed the work. SwimSignal, Galileo, the stock screener and the thesis are independent projects; the epidemic simulator began as a UCL group project, which I later rebuilt and extended.</p>
         <p>My third-year literature review, supervised by Professor Peter Coveney at UCL’s Centre for Computational Science, asks whether co-folding models can recognise ligands that do not bind, when they are trained almost only on bound structures.</p>
       </div>
     </div>

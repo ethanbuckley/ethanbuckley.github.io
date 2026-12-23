@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does my sewage forecast beat a simple rule?: Ethan Buckley</title>
+<meta name="author" content="Ethan Buckley">
+<meta name="description" content="SwimSignal’s live spill forecasts, scored against two rules anyone could use. It has lower error than both one to four days ahead. On the same day, checking whether an overflow is already spilling may be as good.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="canonical" href="https://ethanbuckley.github.io/swimsignal-simple-rules.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Does my sewage forecast beat a simple rule?">
+<meta property="og:description" content="SwimSignal’s live spill forecasts, scored against two rules anyone could use. It has lower error than both one to four days ahead. On the same day, checking whether an overflow is already spilling may be as good.">
+<meta property="og:url" content="https://ethanbuckley.github.io/swimsignal-simple-rules.html">
+<meta property="og:site_name" content="Ethan Buckley">
+<meta property="og:locale" content="en_GB">
+<meta property="article:published_time" content="2026-12-23">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="assets/site.css?v=20260918-2">
+<link rel="stylesheet" href="assets/portfolio.css?v=20261223">
+<script src="assets/theme.js?v=20260915"></script>
+</head>
+<body class="portfolio">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">Ethan Buckley</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="index.html#work">Projects</a>
+      <a href="index.html#writing">Writing</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="nav-cv" href="cv.html">CV</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <section class="hero page-hero solo" id="top" aria-labelledby="top-h">
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="eyebrow"><a class="crumb" href="index.html#writing">Writing</a> · 23 December 2026</p>
+        <h1 id="top-h">Does my sewage forecast beat a simple rule?</h1>
+        <p class="lede">One to four days ahead it does, though one of the two results is only just clear of chance. On the same day, you may do just as well by checking whether the overflow is spilling or spilled in the last two days.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-label="Article">
+    <div class="wrap">
+      <article class="prose">
+
+        <h2>The question</h2>
+        <p>SwimSignal forecasts whether storm overflows will spill sewage into rivers and lakes, for today and the next four days. I had been scoring it against each overflow’s long-run average. That’s an easy opponent, because an average knows nothing about the weather.</p>
+        <p>A swimmer doesn’t need my model to know that heavy rain is coming, or that an overflow is spilling right now. So those are the opponents that matter.</p>
+
+        <h2>The two rules</h2>
+        <ul>
+          <li><strong>Spilling now.</strong> If the overflow is spilling when the forecast is made, or spilled in the 48 hours before, it will spill on the day.</li>
+          <li><strong>Heavy rain.</strong> If more than 10&nbsp;mm of rain is forecast over that day and the day before, it will spill.</li>
+        </ul>
+        <p>A plain yes or no would lose unfairly to a percentage. So each rule’s yes and no becomes a chance, worked out from the previous 28 days of results. That makes it a forecast someone could have issued that morning.</p>
+        <p>I had already scored similar rules once, on forecasts up to 23 October, and spilling-now came out slightly ahead of my forecast on the same day, by too little to be sure of. On 10 November I wrote down the exact rules and the scoring before writing the code for this version.</p>
+
+        <h2>The result</h2>
+        <p>The error here is the Brier score, the average squared gap between the chance given and what happened. The comparison uses 199,358 live forecasts, from 2 October to 22 December 2026, where both rules could be applied. Many of them share an overflow or a storm, so they aren’t independent. The intervals come from resampling overflows and weeks together, 2,000 times.</p>
+        <figure>
+          <svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="How much lower SwimSignal’s error was than each simple rule, with 95 per cent intervals. Same day against spilling now: 6 per cent, from minus 2 to 15. Same day against heavy rain: 26 per cent, from 12 to 35. One to four days ahead against spilling now: 17 per cent, from 2 to 25. One to four days ahead against heavy rain: 19 per cent, from 6 to 24.">
+<line x1="75" y1="8" x2="75" y2="262" style="stroke:var(--fig-axis)" stroke-width="2"/>
+<text x="75" y="284" text-anchor="middle" style="font-family:var(--sans);font-size:16px;fill:var(--ink-soft)">0%</text>
+<line x1="185" y1="8" x2="185" y2="262" style="stroke:var(--fig-grid-faint)" stroke-width="1"/>
+<text x="185" y="284" text-anchor="middle" style="font-family:var(--sans);font-size:16px;fill:var(--ink-soft)">10%</text>
+<line x1="295" y1="8" x2="295" y2="262" style="stroke:var(--fig-grid-faint)" stroke-width="1"/>
+<text x="295" y="284" text-anchor="middle" style="font-family:var(--sans);font-size:16px;fill:var(--ink-soft)">20%</text>
+<line x1="405" y1="8" x2="405" y2="262" style="stroke:var(--fig-grid-faint)" stroke-width="1"/>
+<text x="405" y="284" text-anchor="middle" style="font-family:var(--sans);font-size:16px;fill:var(--ink-soft)">30%</text>
+<text x="85" y="24" style="font-family:var(--sans);font-size:16px;fill:var(--ink)">Same day, against “spilling now”</text>
+<line x1="53" y1="44" x2="240" y2="44" style="stroke:var(--ink-soft)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="141" cy="44" r="6" style="fill:var(--ink-soft)"/>
+<text x="85" y="86" style="font-family:var(--sans);font-size:16px;fill:var(--ink)">Same day, against “heavy rain”</text>
+<line x1="207" y1="106" x2="460" y2="106" style="stroke:var(--accent)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="361" cy="106" r="6" style="fill:var(--accent)"/>
+<text x="85" y="148" style="font-family:var(--sans);font-size:16px;fill:var(--ink)">1 to 4 days ahead, against “spilling now”</text>
+<line x1="97" y1="168" x2="350" y2="168" style="stroke:var(--accent)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="262" cy="168" r="6" style="fill:var(--accent)"/>
+<text x="85" y="210" style="font-family:var(--sans);font-size:16px;fill:var(--ink)">1 to 4 days ahead, against “heavy rain”</text>
+<line x1="141" y1="230" x2="339" y2="230" style="stroke:var(--accent)" stroke-width="3" stroke-linecap="round"/>
+<circle cx="284" cy="230" r="6" style="fill:var(--accent)"/>
+</svg>
+          <figcaption>How much lower SwimSignal’s error was than each rule’s, with 95% intervals. Blue bars sit clear of zero. The grey one doesn’t.</figcaption>
+        </figure>
+        <table>
+          <thead><tr><th>When, and against what</th><th>Rule’s error</th><th>SwimSignal’s error</th></tr></thead>
+          <tbody>
+            <tr><td>Same day, spilling now</td><td class="num">0.0456</td><td class="num">0.0427</td></tr>
+            <tr><td>Same day, heavy rain</td><td class="num">0.0578</td><td class="num">0.0427</td></tr>
+            <tr><td>1 to 4 days ahead, spilling now</td><td class="num">0.0668</td><td class="num">0.0553</td></tr>
+            <tr><td>1 to 4 days ahead, heavy rain</td><td class="num">0.0683</td><td class="num">0.0553</td></tr>
+          </tbody>
+        </table>
+        <p>If you’re deciding on Thursday about a Saturday swim, the forecast has something to add. If you’re standing on the bank, look at the live status first.</p>
+
+        <h2>Why I don’t trust the closest win yet</h2>
+        <p>The advance win over spilling-now is 17%, with an interval from 2% to 25%. The day before I wrote this, with one day fewer scored, it was 16% and the interval ran from −3% to 24%. By my own rule that counted as not shown. One day of data moved it across the line, and more data could move it back.</p>
+        <p>It also isn’t spread evenly. The spill model learned from one company, United Utilities. That’s the only company where the forecast beats spilling-now on its own figures. At the other eight the interval still crosses zero, both on the same day and in advance.</p>
+
+        <h2>Lower error is not the same as a good warning</h2>
+        <p>SwimSignal gives a high-risk warning when the chance of a spill is 40% or more. Over the full live record, 310,932 forecasts since 29 September, it warned of 34% of spills. That counts each forecast separately: it was 45% on the same day and 20% four days ahead. When it did warn, a spill followed 51% of the time.</p>
+        <p>There’s a figure I could quote instead: read as a yes or no, the forecast was right 93.7% of the time. But saying “no spill” every day would have been right 93.6% of the time, because spills are rare.</p>
+        <p>None of this is about the water itself. The scores describe overflows. I have only 39 new lab samples to check the bacteria estimate against, which is too few to judge.</p>
+
+        <h2>What would settle it</h2>
+        <p>These figures describe a record I’ve been watching as it built up, so they aren’t a clean test. The 2027 season will be. Its rules are published, and any change before it starts on 1 May has to be dated and public. Both simple rules are in it as secondary comparisons, not the main test.</p>
+        <p class="note">Two gaps to know about. Of the days since 29 September, 28 couldn’t be scored, because the site’s own runs were too few or too far apart to see what the overflows did. And some spills may have been missed and counted as dry days: under a stricter rule for gaps, the spill rate rises from 6.4% to 8.0%.</p>
+
+        <p class="page-next">Current figures: <a href="https://swimsignal.co.uk/verification.html" target="_blank" rel="noopener">SwimSignal’s accuracy page</a>. They update as new days are scored, so they will drift from the ones here. The rules as I wrote them down: <a href="https://github.com/ethanbuckley/swimsignal/blob/main/docs/SIMPLE-REFERENCES-LIVE-2026-11.md" target="_blank" rel="noopener">the November record</a>. Code written with AI assistants under my direction.</p>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Ethan Buckley</span>
+    <span><a href="index.html">Portfolio</a> <span aria-hidden="true">·</span> No trackers.</span>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+</body>
+</html>

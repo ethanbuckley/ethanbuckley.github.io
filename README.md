@@ -6,10 +6,11 @@ My portfolio site. Plain HTML and CSS, system fonts, no build step. It works ope
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The front page: a short introduction, three project entrances (SwimSignal, vocabulary research, DSE software), writing, smaller projects, background, contact |
+| `index.html` | The front page: a short introduction, SwimSignal, the DSE internship, the two articles with a chart each, other projects, background, contact |
 | `swimsignal.html` | SwimSignal project page: the problem, what I built, verification, limitations |
 | `research.html` | Both DSE studies with findings and figures, the hero figure, and the methods and tools list |
 | `dse-software.html` | The four DSE software tools |
+| `swimsignal-simple-rules.html` | Article: SwimSignal’s live forecasts scored against two simple rules |
 | `stock-screener-volatility.html` | Article: the screener did no better than ranking by volatility |
 | `assets/portfolio.css` | Layout for the homepage, project pages and article, loaded after the shared design tokens |
 | `cv.html`, `assets/ethan-buckley-cv.pdf` | My CV as a page and as a one-page PDF exported from the shared Word layout |
@@ -38,7 +39,9 @@ SITE_CV="<this checkout>/cv.html" CV_QA_DIR=/private/tmp/cv-site-review /Users/e
 - The same fact should appear once per page and read the same on every page. Before pushing, grep for the numbers that recur (children, studies, items, nodes) and check they agree.
 - No em-dashes in prose. Copy is first person and active voice: "I built", not "a pipeline was built". No decorative numbering, and no arrow glyphs on links.
 - The h1 is a sentence about the work, set at reading size (23 to 28px, weight 500) under a small grey label. It is not a nameplate or a job category. Section headings sit below it in size: h2 at most 28px, h3 at most 23px.
-- The homepage stays short: three project entrances, each answering the problem, what I did and where to see the result, then links. Detail belongs on the project pages. Add a project entrance only by replacing one.
+- The homepage stays short. SwimSignal leads, then DSE, then the articles, then a compact list. Each main section carries one figure. Detail belongs on the project pages. Promote a project from the list only by moving another into it.
+- SwimSignal’s live figures (310,932 forecasts, 34%, 51%, the two simple rules) are a snapshot of its accuracy page on 23 December 2026. They appear in `index.html`, `swimsignal.html` and `swimsignal-simple-rules.html`, so update all three together and keep the dates beside them. The interval chart is inline SVG in both `index.html` and the article.
+- `assets/swimsignal-forecast.*` is a crop of the Bassenthwaite Lake page on 23 December 2026. It leaves out the photograph, which belongs to someone else.
 - The vocabulary hero figure is generated: `figures/panels/render_hero_figure.py --html research.html` writes inline SVG between two marker comments in `research.html` from the same fit folder as the panel and the demo. Re-run it whenever that folder changes. The thesis card's bar chart is typed from the thesis's chapter 9 table and carries its date.
 - The research and software pages use native `<details>` for research findings, method figures and engineering implementation notes. The project overviews, contributions and limitations stay visible. These controls work without JavaScript; keep the figure provenance with its figure.
 - The two plot panels are drawn from model output by `figures/panels/render_panels.py` and `render_effects_panel.py`; the demo page's data comes from `render_demo_data.py`. `figures/panels/PROVENANCE.md` names the fit each one currently shows. Do not edit the PNGs or the `DATA` block by hand.
