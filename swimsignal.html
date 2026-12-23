@@ -17,7 +17,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="assets/site.css?v=20260918-2">
-<link rel="stylesheet" href="assets/portfolio.css?v=20261223">
+<link rel="stylesheet" href="assets/portfolio.css?v=20261223-2">
 <script src="assets/theme.js?v=20260915"></script>
 </head>
 <body class="portfolio">
@@ -86,6 +86,13 @@
         <p>These numbers measure spill prediction, not water quality. Against 1,684 Environment Agency samples at the 31 inland bathing waters with a monitored overflow upstream, the forecast ranks sites by how polluted they tend to be. Within a single site it was no better than recent rainfall at saying which days are bad. With the river settings I refitted in October it scores slightly better on rivers: a rank correlation of 0.55 against 0.50, with each year left out in turn. But I chose those settings using the same samples, and I have no interval for the difference.</p>
         <p>Live forecasts are scored too. From 29 September to 22 December 2026, 310,932 were scored, on 57 days. Their Brier score was 0.0469, against 0.0589 for each overflow’s historical rate. SwimSignal warned of 34% of spills, and 51% of its warnings were followed by one. The <a href="https://swimsignal.co.uk/verification.html" target="_blank" rel="noopener">accuracy page</a> shows the current figures.</p>
         <p>One to four days ahead, it had lower error than two simple rules, though one result is only just clear of chance. On the same day, it isn’t shown to beat checking whether an overflow is spilling or spilled in the last two days. I wrote up <a href="swimsignal-simple-rules.html">how that test works and what it doesn’t show</a>.</p>
+
+        <h2>Bacteria and algae</h2>
+        <ul>
+          <li><strong>E.&nbsp;coli.</strong> A logistic regression estimates the chance that a sample would be over 900 E.&nbsp;coli per 100&nbsp;ml. It was fitted to 1,502 samples from 31 bathing waters. It runs on the site from May to September, and counts towards the risk level on rivers.</li>
+          <li><strong>Enterococci.</strong> A model for beaches in England, not on the site yet. I tested it on 65,350 samples from 2012 to 2021, which it wasn’t fitted to. Adding rain improved it in nine of the ten seasons. The 2027 season is its live test.</li>
+          <li><strong>Algal blooms.</strong> Lake pages show the newest clear image from the EU’s Sentinel-2 satellites. I also tested a rule that flags likely algae from those images. On the 2018 and 2019 summers, lab samples backed up 22 of its 25 flags, mostly on the Norfolk Broads. It caught 22 of the 52 samples with algae, so a lake with no flag isn’t a clear one.</li>
+        </ul>
 
         <h2>Limits</h2>
         <ul>
